@@ -5,7 +5,6 @@ video.loop = false
 
 const value = document.getElementById('volume');
 const slider = document.getElementById('slider');
-value.textContent = slider.value;
 
 window.addEventListener("load", function() {
 	console.log("Good job opening the window")
@@ -16,6 +15,7 @@ window.addEventListener("load", function() {
 document.querySelector("#play").addEventListener("click", function() {
 	console.log("Play Video");
 	video.play();
+	value.textContent = slider.value + '%';
 });
 
 // pause
@@ -62,7 +62,7 @@ document.querySelector('#mute').addEventListener("click", function (event) {
 // volumn slider - CHECK
 document.querySelector('#slider').addEventListener("input", (event) => {
 	video.volume = event.currentTarget.value / 100;
-	value.textContent = event.currentTarget.value;
+	value.textContent = event.currentTarget.value + '%';
 	console.log('Video volume is', event.currentTarget.value);
 })
 
